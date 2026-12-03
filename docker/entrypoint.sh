@@ -18,6 +18,14 @@ if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ] && [ ! -f database/database.sqlite 
     touch database/database.sqlite
 fi
 
+# Envoyer les logs Laravel vers Render Logs par défaut
+export LOG_CHANNEL="${LOG_CHANNEL:-stderr}"
+
+# Générer une clé applicative si APP_KEY n'est pas fourni dans Render
+if [ -z "${APP_KEY}" ]; then
+    export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
+fi
+
 chown -R www-data:www-data storage bootstrap/cache database
 chmod -R 775 storage bootstrap/cache
 
