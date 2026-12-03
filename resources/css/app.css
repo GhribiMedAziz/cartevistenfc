@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Thème dynamique piloté par les variables d'entreprise (--brand-*) */
+.brand-page {
+    background-color: color-mix(in srgb, var(--brand-primary) 5%, var(--brand-light));
+    color: var(--brand-on-light);
+}
+
+.brand-surface {
+    background-color: var(--brand-light);
+    color: var(--brand-on-light);
+    border-color: color-mix(in srgb, var(--brand-primary) 14%, transparent);
+}
+
+.brand-secondary-btn {
+    background-color: var(--brand-light);
+    color: var(--brand-primary-on-light);
+    border: 1.5px solid color-mix(in srgb, var(--brand-primary) 28%, transparent);
+}
+
+.brand-secondary-btn:hover {
+    background-color: color-mix(in srgb, var(--brand-primary) 7%, var(--brand-light));
+    border-color: var(--brand-primary);
+}
+
+.brand-secondary-icon {
+    background-color: var(--brand-primary);
+    color: var(--brand-on-primary);
+}
+
+.brand-muted-text {
+    color: color-mix(in srgb, var(--brand-on-light) 68%, transparent);
+}
+
+.brand-heading-accent {
+    color: var(--brand-primary-on-light);
+}
+
+@media (prefers-color-scheme: dark) {
+    .brand-page {
+        background-color: var(--brand-dark);
+        color: var(--brand-on-dark);
+    }
+
+    .brand-surface {
+        background-color: color-mix(in srgb, var(--brand-primary) 16%, var(--brand-dark));
+        color: var(--brand-on-dark);
+        border-color: color-mix(in srgb, var(--brand-accent) 20%, transparent);
+    }
+
+    .brand-secondary-btn {
+        background-color: color-mix(in srgb, var(--brand-primary) 22%, var(--brand-dark));
+        color: var(--brand-on-dark);
+        border-color: color-mix(in srgb, var(--brand-accent) 32%, transparent);
+    }
+
+    .brand-secondary-btn:hover {
+        background-color: color-mix(in srgb, var(--brand-primary) 38%, var(--brand-dark));
+        border-color: var(--brand-accent);
+    }
+
+    .brand-secondary-icon {
+        background-color: var(--brand-accent);
+        color: var(--brand-on-accent);
+    }
+
+    .brand-muted-text {
+        color: color-mix(in srgb, var(--brand-on-dark) 72%, transparent);
+    }
+
+    .brand-heading-accent {
+        color: var(--brand-accent-on-dark);
+    }
+}
